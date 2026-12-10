@@ -1,5 +1,7 @@
 # BMLA
 
+[![DOI](https://zenodo.org/badge/github/1287337349.svg)](https://doi.org/10.5281/zenodo.25064500)
+
 **BMLA** is a radius-consistent derivative-free solver for square systems of nonlinear equations based on local affine models.
 
 **Project status:** Public MATLAB implementation of radius-consistent BMLA (v1.0.0).
