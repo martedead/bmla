@@ -1,29 +1,31 @@
 function options = options(varargin)
-%BMLA.OPTIONS Create public options for the BMLA solver.
+%BMLA.OPTIONS Create options for the public BMLA solver.
 %
-%   OPTIONS = BMLA.OPTIONS() returns the default public options.
+%   OPTIONS = BMLA.OPTIONS() returns default options.
 %
 %   OPTIONS = BMLA.OPTIONS(NAME, VALUE, ...) overrides selected options.
 %
 %   Public options:
 %
-%       FunctionTolerance  Positive scalar. Default: 1e-8.
-%       StepTolerance      Positive scalar. Default: 1e-10.
-%       MaxIterations      Positive integer. Default: 500.
-%       Display            "off" or "final". Default: "off".
-%       ReturnHistory      Logical scalar. Default: false.
+%       FunctionTolerance       Positive scalar. Default: 1e-8.
+%       StepTolerance           Positive scalar. Default: 1e-10.
+%       MaxIterations           Positive integer. Default: 500.
+%       MaxFunctionEvaluations  Positive integer or Inf. Default: Inf.
+%       Display                 "off" or "final". Default: "off".
+%       ReturnHistory           Logical scalar. Default: false.
 %
 %   Example:
 %
 %       opts = bmla.options( ...
 %           "FunctionTolerance", 1e-10, ...
-%           "MaxIterations", 1000, ...
+%           "MaxFunctionEvaluations", 500, ...
 %           "Display", "final");
 
     options = struct( ...
         'FunctionTolerance', 1e-8, ...
         'StepTolerance', 1e-10, ...
         'MaxIterations', 500, ...
+        'MaxFunctionEvaluations', Inf, ...
         'Display', "off", ...
         'ReturnHistory', false);
 
@@ -39,10 +41,7 @@ function options = options(varargin)
         name = string(varargin{index});
         value = varargin{index + 1};
 
-        match = find( ...
-            strcmpi(name, validNames), ...
-            1, ...
-            'first');
+        match = find(strcmpi(name, validNames), 1, 'first');
 
         if isempty(match)
             error( ...
@@ -82,11 +81,21 @@ function validate_options(options)
         'bmla.options', ...
         'MaxIterations');
 
+    maxEval = options.MaxFunctionEvaluations;
+    validMaxEval = isnumeric(maxEval) && isscalar(maxEval) && isreal(maxEval) && ...
+        ((isfinite(maxEval) && maxEval >= 1 && fix(maxEval) == maxEval) || ...
+         (isinf(maxEval) && maxEval > 0));
+
+    if ~validMaxEval
+        error( ...
+            'bmla:options:InvalidMaxFunctionEvaluations', ...
+            'MaxFunctionEvaluations must be a positive integer or Inf.');
+    end
+
     displayValue = string(options.Display);
 
     if ~isscalar(displayValue) || ...
             ~any(strcmpi(displayValue, ["off", "final"]))
-
         error( ...
             'bmla:options:InvalidDisplay', ...
             'Display must be "off" or "final".');
@@ -94,11 +103,8 @@ function validate_options(options)
 
     if ~islogical(options.ReturnHistory) || ...
             ~isscalar(options.ReturnHistory)
-
         error( ...
             'bmla:options:InvalidReturnHistory', ...
             'ReturnHistory must be a logical scalar.');
     end
-
-    options.Display = lower(displayValue); %#ok<NASGU>
 end

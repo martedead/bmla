@@ -22,3 +22,7 @@ disp(result.X);
 
 disp("Final residual:");
 disp(result.F);
+
+
+disp("Solver diagnostics:");
+disp(result.Diagnostics);

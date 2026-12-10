@@ -8,8 +8,8 @@ authors:
     orcid: "https://orcid.org/0000-0003-4115-0999"
 repository-code: "https://github.com/martedead/bmla"
 url: "https://github.com/martedead/bmla"
-version: "0.1.0"
-date-released: "2026-07-02"
+version: "1.0.0"
+date-released: "2026-12-10"
 license: "Apache-2.0"
 keywords:
   - nonlinear equations
@@ -17,3 +17,13 @@ keywords:
   - affine models
   - trust-region methods
   - scientific computing
+preferred-citation:
+  type: article
+  authors:
+    - family-names: "Chávez-Hurtado"
+      given-names: "José L."
+      orcid: "https://orcid.org/0000-0003-4115-0999"
+  title: "Radius-Consistent BMLA: A Derivative-Free Affine-Model Method for Solving Nonlinear Systems"
+  journal: "Numerical Algorithms"
+  year: 2026
+  doi: "10.1007/s11075-026-02530-5"

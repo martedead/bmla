@@ -1,12 +1,31 @@
 # Diagnostics
 
-The public solver will expose diagnostics for:
+`bmla.solve` exposes a stable `Diagnostics` structure for inspecting solver behavior without depending on implementation-internal data structures.
 
-- function evaluations;
+Depending on the run, available diagnostics include:
+
+- initial and remaining function-evaluation budget;
+- budget-exhaustion flag;
 - accepted and rejected trials;
-- trust-region radius changes;
-- geometry restoration;
-- model rank and conditioning;
-- stopping reason.
+- trust-region contractions and expansions;
+- geometry-restoration samples, evaluations, and iterations;
+- final trust-region radius;
+- regularized and Cauchy-safeguarded iterations;
+- mean and median acceptance ratio;
+- final local-model rank and condition number;
+- final model residual;
+- final local pool and selected-sample counts;
+- final model and normalization radii; and
+- final geometry rank.
 
-Field names and interpretation will be finalized with the public MATLAB API.
+Use:
+
+```matlab
+result = bmla.solve(fun, x0, ...
+    bmla.options("ReturnHistory", true));
+
+result.Diagnostics
+result.History
+```
+
+`History` is intended for detailed research diagnostics and may contain more fields than the stable top-level public API.

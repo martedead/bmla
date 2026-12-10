@@ -8,19 +8,31 @@ From the repository root:
 setup_bmla();
 ```
 
-## Default options
+## Create options
 
 ```matlab
 options = bmla.options();
 ```
 
-## Configure options
+Available public options:
+
+| Option | Default | Meaning |
+|---|---:|---|
+| `FunctionTolerance` | `1e-8` | Residual-norm convergence tolerance |
+| `StepTolerance` | `1e-10` | Step-size stopping tolerance |
+| `MaxIterations` | `500` | Maximum solver iterations |
+| `MaxFunctionEvaluations` | `Inf` | Maximum residual evaluations |
+| `Display` | `"off"` | `"off"` or final summary |
+| `ReturnHistory` | `false` | Return detailed iteration history |
+
+Example:
 
 ```matlab
 options = bmla.options( ...
     "FunctionTolerance", 1e-10, ...
     "StepTolerance", 1e-10, ...
     "MaxIterations", 1000, ...
+    "MaxFunctionEvaluations", 500, ...
     "Display", "final", ...
     "ReturnHistory", true);
 ```
@@ -31,7 +43,9 @@ options = bmla.options( ...
 result = bmla.solve(fun, x0, options);
 ```
 
-The stable public result fields are:
+`fun` must return a finite vector with the same number of entries as `x0`.
+
+Stable public result fields:
 
 - `X`
 - `F`
@@ -41,7 +55,6 @@ The stable public result fields are:
 - `Converged`
 - `StopReason`
 - `History`
-- `Core`
+- `Diagnostics`
 
-The `Core` field preserves the complete output of the frozen numerical
-implementation. Its internal fields are not yet part of the stable public API.
+Implementation-internal fields are deliberately not part of the public API.

@@ -1,33 +1,33 @@
 # Changelog
 
-All notable changes to BMLA will be documented in this file.
+All notable changes to BMLA are documented here.
 
-The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project intends to use semantic versioning.
+The project follows semantic versioning for the public software interface.
 
-## [Unreleased]
+## [1.0.0] - 2026-12-10
 
 ### Added
 
-- Public MATLAB API through `bmla.solve`
-- Public option builder through `bmla.options`
-- Exact frozen BMLA v4.1-RC numerical core
-- SHA-256 verification and maintenance installer
-- Basic nonlinear-system example
-- Initial MATLAB API test suite
-- API documentation
+- First public user-oriented MATLAB release of radius-consistent BMLA
+- Stable `bmla.solve` and `bmla.options` API
+- Explicit `MaxFunctionEvaluations` budget
+- Stable top-level diagnostics structure
+- Runnable basic, budgeted, and custom-problem examples
+- Public API, algorithm, and diagnostics documentation
+- Citation metadata linked to the published *Numerical Algorithms* article
 
-### Planned
+### Changed
 
-- Regression tests against frozen holdout reference cases
-- MATLAB Toolbox packaging
-- Reproducibility scripts and data release
-- Python implementation
+- Reframed the repository from research-preview/reproduction scaffolding to public solver distribution
+- Removed frozen-artifact hashes and maintenance installation utilities from the user workflow
+- Separated the public software role from the archival supplementary material associated with the article
+- Replaced implementation-specific `Core` output with stable `Diagnostics`
 
 ## [0.1.0] - 2026-07-02
 
 ### Added
 
-- Initial public repository scaffold
+- Initial repository scaffold
 - Apache-2.0 license
-- Citation metadata
+- Early citation metadata
 - Documentation, examples, tests, and reproduction directories

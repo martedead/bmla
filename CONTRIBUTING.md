@@ -6,19 +6,21 @@ Thank you for your interest in BMLA.
 
 Please open a GitHub issue and include:
 
-- MATLAB or Python version
-- Operating system
-- Minimal reproducible example
-- Initial point and solver options
-- Complete error message or unexpected output
+- MATLAB version
+- operating system
+- minimal reproducible example
+- initial point and solver options
+- complete error message or unexpected output
 
 ## Proposing changes
 
-Before submitting a substantial change, open an issue describing the motivation and expected behavior.
+Before submitting a substantial algorithmic or API change, open an issue describing the motivation and expected behavior.
 
 ## Development principles
 
-- Preserve reproducibility
-- Add tests for behavior changes
-- Document public API changes
-- Do not modify frozen research releases in place
+- preserve the published mathematical method unless a change is explicitly versioned and documented;
+- add tests for behavior changes;
+- document public API changes;
+- keep implementation-internal structures out of the stable API;
+- keep the public software distribution separate from the frozen article-reproduction artifact;
+- use semantic versioning for public releases.
