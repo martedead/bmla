@@ -10,6 +10,7 @@ repository-code: "https://github.com/martedead/bmla"
 url: "https://github.com/martedead/bmla"
 version: "1.0.0"
 date-released: "2026-12-10"
+doi: "10.5281/zenodo.25064501"
 license: "Apache-2.0"
 keywords:
   - nonlinear equations
